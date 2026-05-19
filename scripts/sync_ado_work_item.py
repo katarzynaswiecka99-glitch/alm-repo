@@ -17,6 +17,7 @@ from pathlib import Path
 
 DEFAULT_ORGANIZATION = "katarzynaswiecka99"
 DEFAULT_PROJECT = "alm-repo"
+DEFAULT_PAT_FILE = Path.home() / ".alm-repo" / "azure-devops-pat"
 API_VERSION = "7.1"
 
 
@@ -100,6 +101,17 @@ def create_work_item(
         raise RuntimeError(f"Azure DevOps returned HTTP {error.code}: {details}") from error
 
 
+def read_pat() -> str | None:
+    env_pat = os.environ.get("AZURE_DEVOPS_PAT")
+    if env_pat:
+        return env_pat.strip()
+
+    if DEFAULT_PAT_FILE.exists():
+        return DEFAULT_PAT_FILE.read_text(encoding="utf-8").strip()
+
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Create an Azure DevOps work item from a Markdown backlog file."
@@ -137,10 +149,10 @@ def main() -> int:
         )
         return 0
 
-    pat = os.environ.get("AZURE_DEVOPS_PAT")
+    pat = read_pat()
     if not pat:
-        print("AZURE_DEVOPS_PAT is not set.", file=sys.stderr)
-        print("Set it locally before running this script.", file=sys.stderr)
+        print("Azure DevOps PAT is not configured.", file=sys.stderr)
+        print(f"Set AZURE_DEVOPS_PAT or create {DEFAULT_PAT_FILE}.", file=sys.stderr)
         return 2
 
     result = create_work_item(

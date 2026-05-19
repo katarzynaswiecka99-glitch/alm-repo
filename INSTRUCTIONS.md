@@ -7,7 +7,7 @@ This file is used to collect instructions, decisions, and notes that will be add
 - Do not store secrets, passwords, or Personal Access Tokens in project files.
 - Backlog items should be created in English.
 - Backlog items should be created locally as Markdown files before synchronization with GitHub.
-- Azure Boards synchronization should read the token from `AZURE_DEVOPS_PAT`.
+- Azure Boards synchronization should read the token from `AZURE_DEVOPS_PAT` or `~/.alm-repo/azure-devops-pat`.
 - Use stable backlog IDs in file names: `EPIC-XXX`, `FEATURE-XXX`, and `US-XXX`.
 
 ## Important Decisions
